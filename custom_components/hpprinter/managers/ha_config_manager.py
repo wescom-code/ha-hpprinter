@@ -7,7 +7,7 @@ from pathlib import Path
 import aiofiles
 
 from homeassistant.config_entries import STORAGE_VERSION, ConfigEntry
-from homeassistant.const import Platform
+from homeassistant.const import Platform, EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import translation
 from homeassistant.helpers.entity import DeviceInfo
@@ -291,6 +291,13 @@ class HAConfigManager:
                     device_class = property_data.get("device_class")
                     icon = property_data.get("icon")
                     translation_key = property_key
+                    
+                    entity_category_str = property_data.get("entity_category")
+                    entity_category = None
+                    if entity_category_str == "config":
+                        entity_category = EntityCategory.CONFIG
+                    elif entity_category_str == "diagnostic":
+                        entity_category = EntityCategory.DIAGNOSTIC
 
                     if property_platform == str(Platform.BINARY_SENSOR):
                         on_values = [
@@ -307,6 +314,7 @@ class HAConfigManager:
                             device_class=device_class,
                             icon=icon,
                             translation_key=translation_key,
+                            entity_category=entity_category,
                         )
 
                         self._entity_descriptions.append(entity_description)
@@ -327,6 +335,7 @@ class HAConfigManager:
                             translation_key=translation_key,
                             options=options,
                             state_class=state_class,
+                            entity_category=entity_category,
                         )
 
                         self._entity_descriptions.append(entity_description)

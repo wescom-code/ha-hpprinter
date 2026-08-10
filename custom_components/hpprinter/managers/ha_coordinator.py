@@ -120,6 +120,14 @@ class HACoordinator(DataUpdateCoordinator):
             serial_number = device_data.get("serial_number")
             manufacturer = device_data.get("manufacturer_name")
 
+            sw_version = device_data.get("firmware_datecode")
+            mac_address = device_data.get("hardware_address")
+            
+            connections = set()
+            if mac_address:
+                from homeassistant.helpers.device_registry import CONNECTION_NETWORK_MAC
+                connections.add((CONNECTION_NETWORK_MAC, mac_address))
+
             device_identifier = (DOMAIN, self._main_device_id)
 
             device_info = DeviceInfo(
@@ -128,6 +136,8 @@ class HACoordinator(DataUpdateCoordinator):
                 model=model,
                 serial_number=serial_number,
                 manufacturer=manufacturer,
+                sw_version=sw_version,
+                connections=connections if connections else None,
             )
 
             self._devices[device_key] = device_info

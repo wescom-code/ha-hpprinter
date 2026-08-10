@@ -27,7 +27,8 @@
       "manufacture_at": {
         "path": "Manufacturer.Date",
         "platform": "sensor",
-        "device_class": "timestamp"
+        "device_class": "timestamp",
+        "entity_category": "diagnostic"
       }
     }
   },
@@ -61,6 +62,7 @@
         "platform": "sensor",
         "device_class": "enum",
         "validationWarning": true,
+        "entity_category": "diagnostic",
         "options": [
           "ink",
           "inkcartridge",
@@ -73,7 +75,8 @@
       "installation_date": {
         "path": "Installation.Date",
         "platform": "sensor",
-        "device_class": "timestamp"
+        "device_class": "timestamp",
+        "entity_category": "diagnostic"
       },
       "capacity_max_capacity": {
         "path": "Capacity.MaxCapacity"
@@ -98,6 +101,7 @@
         "path": "Manufacturer.Date",
         "platform": "sensor",
         "device_class": "timestamp",
+        "entity_category": "diagnostic",
         "exclude": {
           "consumable_type_enum": "printhead"
         }
@@ -112,6 +116,7 @@
         "path": "Warranty.ExpirationDate",
         "platform": "sensor",
         "device_class": "timestamp",
+        "entity_category": "diagnostic",
         "exclude": {
           "consumable_type_enum": "printhead"
         }
@@ -167,14 +172,16 @@
         "platform": "sensor",
         "unit_of_measurement": "refills",
         "state_class": "total_increasing",
-        "icon": "mdi:format-color-fill"
+        "icon": "mdi:format-color-fill",
+        "entity_category": "diagnostic"
       },
       "refilled_count_genuine_refilled_count": {
         "path": "RefilledCount.GenuineRefilledCount",
         "platform": "sensor",
         "unit_of_measurement": "refills",
         "state_class": "total_increasing",
-        "icon": "mdi:format-color-fill"
+        "icon": "mdi:format-color-fill",
+        "entity_category": "diagnostic"
       },
       "total_impression": {
         "path": "TotalImpressions",
@@ -182,6 +189,7 @@
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
         "icon": "mdi:file-document-check",
+        "entity_category": "diagnostic",
         "exclude": {
           "consumable_type_enum": [
             "ink",
@@ -205,49 +213,56 @@
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:file-document-check"
+        "icon": "mdi:file-document-check",
+        "entity_category": "diagnostic"
       },
       "monochrome_impressions": {
         "path": "MonochromeImpressions",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:file-document-check"
+        "icon": "mdi:file-document-check",
+        "entity_category": "diagnostic"
       },
       "color_impressions": {
         "path": "ColorImpressions",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:file-document-check"
+        "icon": "mdi:file-document-check",
+        "entity_category": "diagnostic"
       },
       "simplex_sheets": {
         "path": "SimplexSheets",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:file-document-check"
+        "icon": "mdi:file-document-check",
+        "entity_category": "diagnostic"
       },
       "duplex_sheets": {
         "path": "DuplexSheets.#text",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:file-document-multiple"
+        "icon": "mdi:file-document-multiple",
+        "entity_category": "diagnostic"
       },
       "jam_events": {
         "path": "JamEvents.#text",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:file-document-remove"
+        "icon": "mdi:file-document-remove",
+        "entity_category": "diagnostic"
       },
       "mispick_events": {
         "path": "MispickEvents",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:file-document-minus"
+        "icon": "mdi:file-document-minus",
+        "entity_category": "diagnostic"
       }
     }
   },
@@ -262,42 +277,48 @@
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:credit-card-scan"
+        "icon": "mdi:credit-card-scan",
+        "entity_category": "diagnostic"
       },
       "adf_images": {
         "path": "AdfImages.#text",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:credit-card-scan"
+        "icon": "mdi:credit-card-scan",
+        "entity_category": "diagnostic"
       },
       "duplex_sheets": {
         "path": "DuplexSheets.#text",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:credit-card-scan"
+        "icon": "mdi:credit-card-scan",
+        "entity_category": "diagnostic"
       },
       "flatbed_images": {
         "path": "FlatbedImages",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:credit-card-scan"
+        "icon": "mdi:credit-card-scan",
+        "entity_category": "diagnostic"
       },
       "jam_events": {
         "path": "JamEvents",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:credit-card-scan"
+        "icon": "mdi:credit-card-scan",
+        "entity_category": "diagnostic"
       },
       "mispick_events": {
         "path": "MispickEvents",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:credit-card-scan"
+        "icon": "mdi:credit-card-scan",
+        "entity_category": "diagnostic"
       }
     }
   },
@@ -312,35 +333,40 @@
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:content-copy"
+        "icon": "mdi:content-copy",
+        "entity_category": "diagnostic"
       },
       "adf_images": {
         "path": "AdfImages",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:content-copy"
+        "icon": "mdi:content-copy",
+        "entity_category": "diagnostic"
       },
       "flatbed_images": {
         "path": "FlatbedImages",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:content-copy"
+        "icon": "mdi:content-copy",
+        "entity_category": "diagnostic"
       },
       "monochrome_impressions": {
         "path": "MonochromeImpressions",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:content-copy"
+        "icon": "mdi:content-copy",
+        "entity_category": "diagnostic"
       },
       "color_impressions": {
         "path": "ColorImpressions",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:content-copy"
+        "icon": "mdi:content-copy",
+        "entity_category": "diagnostic"
       }
     }
   },
@@ -354,7 +380,8 @@
         "path": "TotalImpressions.#text",
         "platform": "sensor",
         "unit_of_measurement": "pages",
-        "icon": "mdi:email-fast"
+        "icon": "mdi:email-fast",
+        "entity_category": "diagnostic"
       }
     }
   },
@@ -461,7 +488,8 @@
       "firmware_datecode": {
         "regex": "Firmware Datecode:</td>\\s*<td[^>]*>([^<]+)</td>",
         "platform": "sensor",
-        "icon": "mdi:tag"
+        "icon": "mdi:tag",
+        "entity_category": "diagnostic"
       },
       "host_name": {
         "regex": "Host Name:</td>\\s*<td[^>]*>([^<]+)</td>",
@@ -497,35 +525,40 @@
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:file-document-remove"
+        "icon": "mdi:file-document-remove",
+        "entity_category": "diagnostic"
       },
       "output_jams": {
         "regex": "Total Output Jams:</td>\\s*<td[^>]*>(\\d+)</td>",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:file-document-remove"
+        "icon": "mdi:file-document-remove",
+        "entity_category": "diagnostic"
       },
       "cartridge_jams": {
         "regex": "Total Cartridge Jams:</td>\\s*<td[^>]*>(\\d+)</td>",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:file-document-remove"
+        "icon": "mdi:file-document-remove",
+        "entity_category": "diagnostic"
       },
       "narrow_media_pages": {
         "regex": "Narrow Media Page Count:</td>\\s*<td[^>]*>(\\d+)</td>",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "total_increasing",
-        "icon": "mdi:file-document-multiple"
+        "icon": "mdi:file-document-multiple",
+        "entity_category": "diagnostic"
       },
       "pages_per_job": {
         "regex": "Pages per Job:</td>\\s*<td[^>]*>([\\d\\.]+)</td>",
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "measurement",
-        "icon": "mdi:file-document-multiple-outline"
+        "icon": "mdi:file-document-multiple-outline",
+        "entity_category": "diagnostic"
       }
     }
   },
@@ -572,7 +605,8 @@
       "last_used_date": {
         "regex": "Last Used Date:</td>\\s*<td[^>]*>([^<]+)</td>",
         "platform": "sensor",
-        "device_class": "timestamp"
+        "device_class": "timestamp",
+        "entity_category": "diagnostic"
       }
     }
   },
@@ -595,7 +629,8 @@
       "hardware_address": {
         "regex": "Hardware Address:</td>\\s*<td[^>]*>([^<]+)</td>",
         "platform": "sensor",
-        "icon": "mdi:network-outline"
+        "icon": "mdi:network-outline",
+        "entity_category": "diagnostic"
       },
       "ip_default_gateway": {
         "regex": "IP Default Gateway:</td>\\s*<td[^>]*>([^<]+)</td>",
@@ -607,14 +642,16 @@
         "platform": "sensor",
         "unit_of_measurement": "packets",
         "state_class": "total_increasing",
-        "icon": "mdi:download-network"
+        "icon": "mdi:download-network",
+        "entity_category": "diagnostic"
       },
       "total_packets_transmitted": {
         "regex": "Total Packets Transmitted:</td>\\s*<td[^>]*>(\\d+)</td>",
         "platform": "sensor",
         "unit_of_measurement": "packets",
         "state_class": "total_increasing",
-        "icon": "mdi:upload-network"
+        "icon": "mdi:upload-network",
+        "entity_category": "diagnostic"
       }
     }
   },
@@ -627,17 +664,20 @@
       "print_density": {
         "regex": "name=\"ID 27\"[^>]*>.*?<OPTION[^>]+SELECTED>([^<]+)</option>",
         "platform": "sensor",
-        "icon": "mdi:contrast"
+        "icon": "mdi:contrast",
+        "entity_category": "diagnostic"
       },
       "sleep_after": {
         "regex": "name=\"ID 121\"[^>]*>.*?<OPTION[^>]+SELECTED>([^<]+)</option>",
         "platform": "sensor",
-        "icon": "mdi:sleep"
+        "icon": "mdi:sleep",
+        "entity_category": "diagnostic"
       },
       "auto_off_after": {
         "regex": "name=\"ID 123\"[^>]*>.*?<OPTION[^>]+SELECTED>([^<]+)</option>",
         "platform": "sensor",
-        "icon": "mdi:power-sleep"
+        "icon": "mdi:power-sleep",
+        "entity_category": "diagnostic"
       }
     }
   }
