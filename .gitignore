@@ -62,3 +62,4 @@ venv/
 ConsumableConfigDyn.json
 ProductConfigDyn.json
 ProductUsageDyn.json
+hpprinter.ps1

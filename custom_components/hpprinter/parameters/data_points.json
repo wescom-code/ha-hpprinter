@@ -83,6 +83,7 @@
         "platform": "sensor",
         "unit_of_measurement": "%",
         "state_class": "measurement",
+        "icon": "mdi:water-percent",
         "exclude": {
           "consumable_type_enum": "printhead"
         }
@@ -147,6 +148,7 @@
         "platform": "sensor",
         "unit_of_measurement": "pages",
         "state_class": "measurement",
+        "icon": "mdi:file-document-outline",
         "exclude": {
           "consumable_type_enum": "printhead"
         }
@@ -430,6 +432,7 @@
         "path": "StatusCategory",
         "platform": "sensor",
         "device_class": "enum",
+        "icon": "mdi:printer",
         "options": [
           "off",
           "ready",
@@ -439,6 +442,202 @@
           "canceljob",
           "inpowersave"
         ]
+      }
+    }
+  },
+  {
+    "name": "Legacy Main",
+    "endpoint": "/SSI/info_configuration.htm",
+    "parser": "html_regex",
+    "device_type": "Main",
+    "interval": "52w",
+    "properties": {
+      "serial_number": {
+        "regex": "Product Serial Number:</td>\\s*<td[^>]*>([^<]+)</td>"
+      },
+      "make_and_model": {
+        "regex": "<title>([^&<]+)"
+      },
+      "firmware_datecode": {
+        "regex": "Firmware Datecode:</td>\\s*<td[^>]*>([^<]+)</td>",
+        "platform": "sensor",
+        "icon": "mdi:tag"
+      },
+      "host_name": {
+        "regex": "Host Name:</td>\\s*<td[^>]*>([^<]+)</td>",
+        "platform": "sensor",
+        "icon": "mdi:monitor"
+      }
+    }
+  },
+  {
+    "name": "Legacy Index",
+    "endpoint": "/SSI/index.htm",
+    "parser": "html_regex",
+    "device_type": "Main",
+    "properties": {
+      "display_status": {
+        "regex": "<td class=\"labelLargeFont\">Status:\\s*</td>\\s*<td class=\"itemLargeFont\">([^<&]+)",
+        "platform": "sensor",
+        "icon": "mdi:printer-alert"
+      }
+    }
+  },
+  {
+    "name": "Legacy Printer",
+    "endpoint": "/SSI/info_configuration.htm",
+    "parser": "html_regex",
+    "device_type": "Printer",
+    "properties": {
+      "total_impressions": {
+        "regex": "Total Pages Printed:</td>\\s*<td[^>]*>(\\d+)</td>"
+      },
+      "input_jams": {
+        "regex": "Total Input Jams:</td>\\s*<td[^>]*>(\\d+)</td>",
+        "platform": "sensor",
+        "unit_of_measurement": "pages",
+        "state_class": "total_increasing",
+        "icon": "mdi:file-document-remove"
+      },
+      "output_jams": {
+        "regex": "Total Output Jams:</td>\\s*<td[^>]*>(\\d+)</td>",
+        "platform": "sensor",
+        "unit_of_measurement": "pages",
+        "state_class": "total_increasing",
+        "icon": "mdi:file-document-remove"
+      },
+      "cartridge_jams": {
+        "regex": "Total Cartridge Jams:</td>\\s*<td[^>]*>(\\d+)</td>",
+        "platform": "sensor",
+        "unit_of_measurement": "pages",
+        "state_class": "total_increasing",
+        "icon": "mdi:file-document-remove"
+      },
+      "narrow_media_pages": {
+        "regex": "Narrow Media Page Count:</td>\\s*<td[^>]*>(\\d+)</td>",
+        "platform": "sensor",
+        "unit_of_measurement": "pages",
+        "state_class": "total_increasing",
+        "icon": "mdi:file-document-multiple"
+      },
+      "pages_per_job": {
+        "regex": "Pages per Job:</td>\\s*<td[^>]*>([\\d\\.]+)</td>",
+        "platform": "sensor",
+        "unit_of_measurement": "pages",
+        "state_class": "measurement",
+        "icon": "mdi:file-document-multiple-outline"
+      }
+    }
+  },
+  {
+    "name": "Legacy Consumable Usage",
+    "endpoint": "/SSI/supply_status.htm",
+    "parser": "html_regex",
+    "device_type": "Consumable",
+    "identifier": {
+      "key": "consumable_label_code"
+    },
+    "properties": {
+      "consumable_label_code": {
+        "regex": "Order HP Part&nbsp;&nbsp;([^<]+)</td>",
+        "platform": "sensor",
+        "icon": "mdi:barcode"
+      },
+      "marker_color": {
+        "regex": ">([^<\\s]+\\s*Cartridge)"
+      },
+      "consumable_percentage_level_remaining": {
+        "regex": "width10\">\\s*(?:Less Than\\s*)?(\\d+)%\\*?\\s*</td>"
+      },
+      "estimated_pages_remaining": {
+        "regex": "Approximate Pages Remaining\\*:</td>\\s*<td[^>]*>(?:Less Than\\s*)?(\\d+)</td>"
+      },
+      "consumable_state": {
+        "regex": "Supply Level:</td>\\s*<td[^>]*>([^<]+)</td>",
+        "platform": "sensor",
+        "icon": "mdi:information-outline"
+      },
+      "serial_number": {
+        "regex": "Serial Number:</td>\\s*<td[^>]*>([^<]+)</td>"
+      },
+      "consumable_selectibility_number": {
+        "regex": "Order HP Part&nbsp;&nbsp;([^<]+)</td>"
+      },
+      "total_impression": {
+        "regex": "Pages printed with this supply\\*:</td>\\s*<td[^>]*>(\\d+)</td>"
+      },
+      "installation_date": {
+        "regex": "First Install Date:</td>\\s*<td[^>]*>([^<]+)</td>"
+      },
+      "last_used_date": {
+        "regex": "Last Used Date:</td>\\s*<td[^>]*>([^<]+)</td>",
+        "platform": "sensor",
+        "device_class": "timestamp"
+      }
+    }
+  },
+  {
+    "name": "Legacy Network",
+    "endpoint": "/SSI/network_summary.htm",
+    "parser": "html_regex",
+    "device_type": "Main",
+    "properties": {
+      "ipv4_address": {
+        "regex": "IPv4 Address:</td>\\s*<td[^>]*>([^<]+)</td>",
+        "platform": "sensor",
+        "icon": "mdi:ip"
+      },
+      "ipv6_address": {
+        "regex": "Link-Local:</td>\\s*<td[^>]*>([^<]+)</td>",
+        "platform": "sensor",
+        "icon": "mdi:ip-network"
+      },
+      "hardware_address": {
+        "regex": "Hardware Address:</td>\\s*<td[^>]*>([^<]+)</td>",
+        "platform": "sensor",
+        "icon": "mdi:network-outline"
+      },
+      "ip_default_gateway": {
+        "regex": "IP Default Gateway:</td>\\s*<td[^>]*>([^<]+)</td>",
+        "platform": "sensor",
+        "icon": "mdi:router-network"
+      },
+      "total_packets_received": {
+        "regex": "Total Packets Received:</td>\\s*<td[^>]*>(\\d+)</td>",
+        "platform": "sensor",
+        "unit_of_measurement": "packets",
+        "state_class": "total_increasing",
+        "icon": "mdi:download-network"
+      },
+      "total_packets_transmitted": {
+        "regex": "Total Packets Transmitted:</td>\\s*<td[^>]*>(\\d+)</td>",
+        "platform": "sensor",
+        "unit_of_measurement": "packets",
+        "state_class": "total_increasing",
+        "icon": "mdi:upload-network"
+      }
+    }
+  },
+  {
+    "name": "Legacy Settings",
+    "endpoint": "/SSI/Auth/set_config_print.htm",
+    "parser": "html_regex",
+    "device_type": "Main",
+    "properties": {
+      "print_density": {
+        "regex": "name=\"ID 27\"[^>]*>.*?<OPTION[^>]+SELECTED>([^<]+)</option>",
+        "platform": "sensor",
+        "icon": "mdi:contrast"
+      },
+      "sleep_after": {
+        "regex": "name=\"ID 121\"[^>]*>.*?<OPTION[^>]+SELECTED>([^<]+)</option>",
+        "platform": "sensor",
+        "icon": "mdi:sleep"
+      },
+      "auto_off_after": {
+        "regex": "name=\"ID 123\"[^>]*>.*?<OPTION[^>]+SELECTED>([^<]+)</option>",
+        "platform": "sensor",
+        "icon": "mdi:power-sleep"
       }
     }
   }

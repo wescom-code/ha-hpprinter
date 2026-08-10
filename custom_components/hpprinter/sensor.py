@@ -53,7 +53,11 @@ class HASensorEntity(BaseEntity, SensorEntity):
                 state = float(state)
 
             elif self.native_unit_of_measurement in NUMERIC_UNITS_OF_MEASUREMENT:
-                state = int(state)
+                try:
+                    float_state = float(state)
+                    state = int(float_state) if float_state.is_integer() else float_state
+                except ValueError:
+                    pass
 
             if self.device_class == SensorDeviceClass.DATE:
                 state = datetime.fromisoformat(state)

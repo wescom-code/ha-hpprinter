@@ -112,6 +112,72 @@
       "total_impressions": {
         "name": "Total pages"
       },
+      "total_impression": {
+        "name": "Total Pages (Cartridge)"
+      },
+      "auto_off_after": {
+        "name": "Auto-Off After"
+      },
+      "consumable_label_code": {
+        "name": "Part Number"
+      },
+      "consumable_state": {
+        "name": "Supply Level"
+      },
+      "display_status": {
+        "name": "Display Status"
+      },
+      "estimated_pages_remaining": {
+        "name": "Remaining Pages"
+      },
+      "firmware_datecode": {
+        "name": "Firmware Datecode"
+      },
+      "hardware_address": {
+        "name": "Hardware Address"
+      },
+      "host_name": {
+        "name": "Host Name"
+      },
+      "input_jams": {
+        "name": "Total Input Jams"
+      },
+      "last_used_date": {
+        "name": "Last Used Date"
+      },
+      "output_jams": {
+        "name": "Total Output Jams"
+      },
+      "cartridge_jams": {
+        "name": "Total Cartridge Jams"
+      },
+      "narrow_media_pages": {
+        "name": "Narrow Media Page Count"
+      },
+      "pages_per_job": {
+        "name": "Pages per Job"
+      },
+      "ip_default_gateway": {
+        "name": "Default Gateway"
+      },
+      "ipv4_address": {
+        "name": "IPv4 Address"
+      },
+      "ipv6_address": {
+        "name": "IPv6 Address"
+      },
+      "print_density": {
+        "name": "Print Density"
+      },
+      "sleep_after": {
+        "name": "Sleep After"
+      },
+      "total_packets_received": {
+        "name": "Total Packets Received"
+      },
+      "total_packets_transmitted": {
+        "name": "Total Packets Transmitted"
+      },
       "warranty_expiration_date": {
         "name": "Expiration Date"
       }

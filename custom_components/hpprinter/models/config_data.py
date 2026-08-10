@@ -42,7 +42,14 @@ class ConfigData:
 
     def update(self, data: dict):
         self._ssl = str(data.get(CONF_SSL, False)).lower() == str(True).lower()
-        self._host = data.get(CONF_HOST)
+        
+        host = data.get(CONF_HOST, "")
+        if host:
+            host = host.replace("http://", "").replace("https://", "")
+            if "/" in host:
+                host = host.split("/")[0]
+        self._host = host
+        
         self._port = data.get(CONF_PORT, DEFAULT_PORT)
 
         if self._port is None:

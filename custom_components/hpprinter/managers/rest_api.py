@@ -304,13 +304,16 @@ class RestAPIv2:
             return None
 
     @staticmethod
-    def _get_data_section(data: dict, path: str) -> dict:
+    def _get_data_section(data: dict, path: str) -> dict | None:
         path_parts = path.split(".")
         result = data
 
         if result is not None:
             for path_part in path_parts:
-                result = result.get(path_part)
+                if isinstance(result, dict):
+                    result = result.get(path_part)
+                else:
+                    return None
 
         return result
 
@@ -321,23 +324,27 @@ class RestAPIv2:
             endpoint = data_point.get("endpoint")
             path = data_point.get("path")
             properties = data_point.get("properties")
+            parser = data_point.get("parser", "xml")
 
             if endpoint is not None:
                 data_item = self._raw_data.get(endpoint)
 
-                data = self._get_data_section(data_item, path)
+                if parser == "html_regex":
+                    data = data_item
+                else:
+                    data = self._get_data_section(data_item, path)
 
                 if properties is not None:
                     if isinstance(data, list):
                         devices.extend(
                             [
-                                self._get_device_data(data_item, properties, data_point)
-                                for data_item in data
+                                self._get_device_data(data_item_inst, properties, data_point, parser)
+                                for data_item_inst in data
                             ]
                         )
 
                     else:
-                        device = self._get_device_data(data, properties, data_point)
+                        device = self._get_device_data(data, properties, data_point, parser)
 
                         devices.append(device)
 
@@ -345,18 +352,33 @@ class RestAPIv2:
 
     @staticmethod
     def _get_device_data(
-        data_item: dict, properties: dict, device_config: dict
+        data_item: dict | str, properties: dict, device_config: dict, parser: str = "xml"
     ) -> dict:
+        import re
         device_data = {}
 
-        data_item_flat = {} if data_item is None else flatten(data_item, ".")
+        if parser == "html_regex":
+            data_item_flat = {}
+        elif not isinstance(data_item, dict):
+            data_item_flat = {}
+        else:
+            data_item_flat = flatten(data_item, ".")
 
         for property_key in properties:
             property_details = properties.get(property_key)
-            property_path = property_details.get("path")
             options = property_details.get("options")
             validation_warning = property_details.get("validationWarning", False)
-            value = data_item_flat.get(property_path)
+
+            if parser == "html_regex":
+                regex = property_details.get("regex")
+                if regex and isinstance(data_item, str):
+                    match = re.search(regex, data_item, re.IGNORECASE | re.DOTALL)
+                    value = match.group(1).strip() if match else None
+                else:
+                    value = None
+            else:
+                property_path = property_details.get("path")
+                value = data_item_flat.get(property_path)
 
             is_valid = True if options is None else str(value).lower() in options
 
@@ -392,24 +414,30 @@ class RestAPIv2:
                     content = await response.text()
                     result = json.loads(content)
 
+                elif response.content_type == "text/html" or endpoint.endswith(".htm") or endpoint.endswith(".html"):
+                    content = await response.text()
+                    result = content
+
                 else:
                     content = await response.text()
-                    result = self._clean_data(content)
-
-                    if result is not None:
-                        result_keys = list(result.keys())
-                        root_key = result_keys[0]
-
-                        for ignored_key in IGNORED_KEYS:
-                            if ignored_key in result[root_key]:
-                                del result[root_key][ignored_key]
+                    try:
+                        result = self._clean_data(content)
+                        if result is not None:
+                            result_keys = list(result.keys())
+                            if len(result_keys) > 0:
+                                root_key = result_keys[0]
+                                for ignored_key in IGNORED_KEYS:
+                                    if ignored_key in result[root_key]:
+                                        del result[root_key][ignored_key]
+                    except Exception:
+                        result = content
 
                 completed_ts = datetime.now().timestamp()
                 time_taken = completed_ts - start_ts
                 _LOGGER.debug(f"Request to {url} completed, Time: {time_taken:.3f}s")
 
         except ClientResponseError as cre:
-            if cre.status == 404:
+            if cre.status in [404, 500]:
                 exc_type, exc_obj, tb = sys.exc_info()
                 line_number = tb.tb_lineno
                 completed_ts = datetime.now().timestamp()
